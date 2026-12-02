@@ -4,21 +4,19 @@
  */
 package AgenteACONTROLLER;
 
+
 import AgentAMODEL.Line;
 import java.util.List;
 
-
 /**
- * fecha:29/10/2026
- * objetivo: hacer el controlador de linea
- * @author Camilo
+ * Fecha: 29/10/2026
+ * @author afescobarv
+ * Objetivo: interface controlador linea
  */
 public interface ILineController {
-    
-    public void insert(Line shed) throws Exception;
-    public void update(Line shed) throws Exception;
-    public void delete(int number) throws Exception;
-    public Line find(int number) throws Exception;
+    public void insert(Line line) throws Exception;
+    public void update(Line line) throws Exception;
+    public void delete(int id) throws Exception;
+    public Line find(int id) throws Exception;
     public List<Line> findAll() throws Exception;
-
 }

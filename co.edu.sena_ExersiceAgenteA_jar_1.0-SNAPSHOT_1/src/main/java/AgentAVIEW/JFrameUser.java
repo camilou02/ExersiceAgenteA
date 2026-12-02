@@ -5,24 +5,21 @@
 package AgentAVIEW;
 
 
-
-import AgentAMODEL.Shed;
-import AgenteACONTROLLER.IShedController;
-import AgenteACONTROLLER.ShedController;
+import AgentAMODEL.User;
+import AgenteACONTROLLER.IUserController;
+import AgenteACONTROLLER.UserController;
 import Utils.MessageUtils;
-import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * Fecha: 28/10/2026
- * @author camilo
- * Objetivo: vista galpón
+ * Fecha: 26/11/2026
+ * @author camilo 
+ * Objetivo: vista usuario
  */
 public class JFrameUser extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameUser.class.getName());
-    private final IShedController shedController = new ShedController();
-    
+    private final IUserController userController = new UserController();    
     
     /**
      * Creates new form JFrameShed
@@ -35,16 +32,18 @@ public class JFrameUser extends javax.swing.JFrame {
     public void fillTable()
     {
         DefaultTableModel model = new DefaultTableModel();
-        jTableSheds.setModel(model);
-        model.addColumn("ID");
-        model.addColumn("Número");
+        jTableUsers.setModel(model);
+        model.addColumn("Id");
+        model.addColumn("Documento");
+        model.addColumn("Nombre");
         model.addColumn("Estado");
-        String[] rows = new String[3];
+        String[] rows = new String[4];
         try {
-            for (Shed s : shedController.findAll()) {
-                rows[0]= String.valueOf(s.getId());
-                rows[1] = String.valueOf(s.getNumber());
-                rows[2] = s.getStatus();
+            for (User s : userController.findAll()) {
+                rows[0] = String.valueOf(s.getId());
+                rows[1] = String.valueOf(s.getDocument());
+                rows[2] = s.getFullname();
+                rows[3] = s.getStatus();
                 model.addRow(rows);
             }
         } catch (Exception ex) {
@@ -63,7 +62,7 @@ public class JFrameUser extends javax.swing.JFrame {
 
         jLabelTitle = new javax.swing.JLabel();
         jLabelNumber = new javax.swing.JLabel();
-        jTextFieldNumber = new javax.swing.JTextField();
+        jTextFieldDocument = new javax.swing.JTextField();
         jLabelStatus = new javax.swing.JLabel();
         jComboBoxStatus = new javax.swing.JComboBox<>();
         jButtonInsert = new javax.swing.JButton();
@@ -71,28 +70,30 @@ public class JFrameUser extends javax.swing.JFrame {
         jButtonDelete = new javax.swing.JButton();
         jButtonClean = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTableSheds = new javax.swing.JTable();
+        jTableUsers = new javax.swing.JTable();
         jLabelId = new javax.swing.JLabel();
-        jTextId = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jTextFieldName = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
+        jTextFieldId = new javax.swing.JTextField();
+        jLabelFullname = new javax.swing.JLabel();
+        jTextFieldFullname = new javax.swing.JTextField();
+        jLabelEmail = new javax.swing.JLabel();
         jTextFieldEmail = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jPassword = new javax.swing.JPasswordField();
+        jLabelPassword = new javax.swing.JLabel();
+        jPasswordField1 = new javax.swing.JPasswordField();
+        jLabelRole = new javax.swing.JLabel();
+        jComboBoxRole = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Galpones");
+        setTitle("Usuarios");
 
         jLabelTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabelTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelTitle.setText("usuario");
+        jLabelTitle.setText("Usuario");
 
-        jLabelNumber.setText("Número:");
+        jLabelNumber.setText("Documento:");
 
         jLabelStatus.setText("Estado:");
 
-        jComboBoxStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "DISPONIBLE", "OCUPADO" }));
+        jComboBoxStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ACTIVO", "INACTIVO" }));
 
         jButtonInsert.setBackground(new java.awt.Color(255, 153, 51));
         jButtonInsert.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -120,7 +121,7 @@ public class JFrameUser extends javax.swing.JFrame {
         jButtonClean.setText("Limpiar");
         jButtonClean.addActionListener(this::jButtonCleanActionPerformed);
 
-        jTableSheds.setModel(new javax.swing.table.DefaultTableModel(
+        jTableUsers.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -128,27 +129,24 @@ public class JFrameUser extends javax.swing.JFrame {
 
             }
         ));
-        jTableSheds.addMouseListener(new java.awt.event.MouseAdapter() {
+        jTableUsers.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jTableShedsMouseClicked(evt);
+                jTableUsersMouseClicked(evt);
             }
         });
-        jScrollPane1.setViewportView(jTableSheds);
+        jScrollPane1.setViewportView(jTableUsers);
 
-        jLabelId.setText("id:");
+        jLabelId.setText("Id:");
 
-        jTextId.setEditable(false);
-        jTextId.addActionListener(this::jTextIdActionPerformed);
+        jTextFieldId.setEditable(false);
 
-        jLabel1.setText("Nombre");
+        jLabelFullname.setText("Nombre:");
 
-        jTextFieldName.addActionListener(this::jTextFieldNameActionPerformed);
+        jLabelEmail.setText("Email:");
 
-        jLabel2.setText("Email:");
+        jLabelPassword.setText("Contraseña:");
 
-        jLabel3.setText("Contraseña:");
-
-        jPassword.setText("jPasswordField1");
+        jLabelRole.setText("Rol:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -160,91 +158,88 @@ public class JFrameUser extends javax.swing.JFrame {
                         .addContainerGap()
                         .addComponent(jLabelTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
-                        .addComponent(jLabelId)
-                        .addGap(34, 34, 34)
-                        .addComponent(jTextId, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGap(17, 17, 17)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(156, 156, 156)
+                                .addComponent(jButtonInsert)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jButtonUpdate)
+                                .addGap(18, 18, Short.MAX_VALUE)
                                 .addComponent(jButtonDelete)
-                                .addGap(125, 125, 125)
+                                .addGap(79, 79, 79)
                                 .addComponent(jButtonClean))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(128, 128, 128)
-                                .addComponent(jComboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabelEmail)
+                                .addGap(18, 18, 18)
+                                .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabelId)
+                                .addGap(18, 18, 18)
+                                .addComponent(jTextFieldId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jLabelNumber)
-                                .addGap(44, 44, 44))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(116, 116, 116)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabelStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel2)
-                                        .addGap(33, 33, 33)
-                                        .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jButtonUpdate))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jTextFieldNumber, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(60, 60, 60)
-                                .addComponent(jLabel1))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addGap(38, 38, 38)
-                                .addComponent(jPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(18, 18, 18)
-                        .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(67, 67, 67)
-                        .addComponent(jButtonInsert)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jTextFieldDocument, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(248, 248, 248))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                            .addComponent(jLabelRole)
+                                            .addGap(30, 30, 30)
+                                            .addComponent(jComboBoxRole, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addComponent(jLabelPassword)
+                                                .addComponent(jLabelStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addGap(33, 33, 33)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addComponent(jComboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                        .addComponent(jLabelFullname)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jTextFieldFullname, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGap(0, 16, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 14, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 637, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabelTitle)
-                .addGap(18, 18, 18)
+                .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelNumber)
-                    .addComponent(jTextFieldNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextFieldDocument, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelId)
-                    .addComponent(jTextId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1)
-                    .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(39, 39, 39)
+                    .addComponent(jTextFieldId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelFullname)
+                    .addComponent(jTextFieldFullname, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
+                    .addComponent(jLabelEmail)
                     .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3)
-                    .addComponent(jPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(45, 45, 45)
+                    .addComponent(jLabelPassword)
+                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelStatus)
                     .addComponent(jComboBoxStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelStatus))
-                .addGap(41, 41, 41)
+                    .addComponent(jLabelRole)
+                    .addComponent(jComboBoxRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButtonInsert)
                     .addComponent(jButtonUpdate)
                     .addComponent(jButtonDelete)
                     .addComponent(jButtonClean))
-                .addGap(35, 35, 35)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(35, 35, 35))
         );
 
         pack();
@@ -256,92 +251,88 @@ public class JFrameUser extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonCleanActionPerformed
 
     private void jButtonInsertActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonInsertActionPerformed
-        try {
-            Shed shed = new Shed();
-            shed.setNumber(Integer.parseInt(jTextFieldNumber.getText()));
-            shed.setStatus(jComboBoxStatus.getSelectedItem().toString());
-            
-            shedController.insert(shed);
-            MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");
-            clear();
-            fillTable();            
-        }catch (NumberFormatException ex) {
-            MessageUtils.getInstance().showError("El número del galpón debe contener solo números");
-        } 
-        catch (Exception ex) {
-            MessageUtils.getInstance().showError(ex.getMessage());
-        }
+//        try {
+//            Shed shed = new Shed();
+//            shed.setNumber(Integer.parseInt(jTextFieldDocument.getText()));
+//            shed.setStatus(jComboBoxStatus.getSelectedItem().toString());
+//            
+//            shedController.insert(shed);
+//            MessageUtils.getInstance().showInfo("El registro fue creado exitosamente");
+//            clear();
+//            fillTable();            
+//        }catch (NumberFormatException ex) {
+//            MessageUtils.getInstance().showError("El número del galpón debe contener solo números");
+//        } 
+//        catch (Exception ex) {
+//            MessageUtils.getInstance().showError(ex.getMessage());
+//        }
     }//GEN-LAST:event_jButtonInsertActionPerformed
 
     private void jButtonUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonUpdateActionPerformed
-        try {
-            Shed shed = new Shed();
-            shed.setId(Integer.parseInt(jTextId.getText()));
-            shed.setNumber(Integer.parseInt(jTextFieldNumber.getText()));
-            shed.setStatus(jComboBoxStatus.getSelectedItem().toString());
-            
-            shedController.update(shed);
-            MessageUtils.getInstance().showInfo("El registro fue modificado exitosamente");
-            clear();
-            fillTable();            
-        }catch (NumberFormatException ex) {
-            MessageUtils.getInstance().showError("El número del galpón debe contener solo números");
-        } 
-        catch (Exception ex) {
-            MessageUtils.getInstance().showError(ex.getMessage());
-        }
+//        try {
+//            Shed shed = new Shed();
+//            shed.setId(Integer.parseInt(jTextFieldId.getText()));
+//            shed.setNumber(Integer.parseInt(jTextFieldDocument.getText()));
+//            shed.setStatus(jComboBoxStatus.getSelectedItem().toString());
+//            
+//            shedController.update(shed);
+//            MessageUtils.getInstance().showInfo("El registro fue modificado exitosamente");
+//            clear();
+//            fillTable();            
+//        }catch (NumberFormatException ex) {
+//            MessageUtils.getInstance().showError("El número del galpón debe contener solo números");
+//        } 
+//        catch (Exception ex) {
+//            MessageUtils.getInstance().showError(ex.getMessage());
+//        }
     }//GEN-LAST:event_jButtonUpdateActionPerformed
 
     private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
-        int option = MessageUtils.getInstance().showConfirm("Está seguro de eliminar el registro?");
-        if(option == JOptionPane.YES_OPTION)
-        {
-            try {
-                shedController.delete(Integer.parseInt(jTextFieldNumber.getText()));
-                MessageUtils.getInstance().showInfo("Registro eliminado exitosamente");
-                clear();
-                fillTable();
-            } catch (Exception ex) {
-                MessageUtils.getInstance().showError(ex.getMessage());
-            }            
-        }
+//        int option = MessageUtils.getInstance().showConfirm("Está seguro de eliminar el registro?");
+//        if(option == JOptionPane.YES_OPTION)
+//        {
+//            try {
+//                shedController.delete(Integer.parseInt(jTextFieldId.getText()));
+//                MessageUtils.getInstance().showInfo("Registro eliminado exitosamente");
+//                clear();
+//                fillTable();
+//            } catch (Exception ex) {
+//                MessageUtils.getInstance().showError(ex.getMessage());
+//            }            
+//        }
     }//GEN-LAST:event_jButtonDeleteActionPerformed
 
-    private void jTableShedsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableShedsMouseClicked
-       int rowSelected = jTableSheds.getSelectedRow();
-        if(rowSelected != -1)
-        {
-            jButtonUpdate.setEnabled(true);
-            jButtonDelete.setEnabled(true);
-            jButtonInsert.setEnabled(false);
-            
-            int idSelected = Integer.parseInt(jTableSheds.getValueAt(rowSelected, 0).toString());
-            try {
-                //consultar por id
-                Shed shed = shedController.find(idSelected);
-                jTextId.setText(String.valueOf(idSelected));
-                jTextFieldNumber.setText(String.valueOf(shed.getNumber()));
-                jComboBoxStatus.setSelectedItem(shed.getStatus());
-            } catch (Exception ex) {
-                MessageUtils.getInstance().showError(ex.getMessage());
-            }
-        }
-    }//GEN-LAST:event_jTableShedsMouseClicked
-
-    private void jTextIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextIdActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextIdActionPerformed
-
-    private void jTextFieldNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNameActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextFieldNameActionPerformed
+    private void jTableUsersMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableUsersMouseClicked
+//        int rowSelected = jTableUsers.getSelectedRow();
+//        if(rowSelected != -1)
+//        {
+//            jButtonUpdate.setEnabled(true);
+//            jButtonDelete.setEnabled(true);
+//            jButtonInsert.setEnabled(false);
+//            
+//            int idSelected = Integer.parseInt(jTableUsers.getValueAt(rowSelected, 0).toString());
+//            try {
+//                //consultar por id
+//                Shed shed = shedController.find(idSelected);
+//                jTextFieldId.setText(String.valueOf(idSelected));
+//                jTextFieldDocument.setText(String.valueOf(shed.getNumber()));
+//                jComboBoxStatus.setSelectedItem(shed.getStatus());
+//            } catch (Exception ex) {
+//                MessageUtils.getInstance().showError(ex.getMessage());
+//            }
+//        }
+    }//GEN-LAST:event_jTableUsersMouseClicked
 
     public void clear()
     {
-        jTextFieldNumber.setText("");
-        jTextId.setText("");
+        jTextFieldDocument.setText("");
+        jTextFieldId.setText("");
+        jTextFieldFullname.setText("");
+        jTextFieldEmail.setText("");
+        jPasswordField1.setText("");
         jComboBoxStatus.setSelectedIndex(0);
-        jTableSheds.clearSelection();
+        jComboBoxRole.setSelectedIndex(0);
+        jTableUsers.clearSelection();
         jButtonInsert.setEnabled(true);
         jButtonUpdate.setEnabled(false);
         jButtonDelete.setEnabled(false);
@@ -377,20 +368,22 @@ public class JFrameUser extends javax.swing.JFrame {
     private javax.swing.JButton jButtonDelete;
     private javax.swing.JButton jButtonInsert;
     private javax.swing.JButton jButtonUpdate;
+    private javax.swing.JComboBox<String> jComboBoxRole;
     private javax.swing.JComboBox<String> jComboBoxStatus;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabelEmail;
+    private javax.swing.JLabel jLabelFullname;
     private javax.swing.JLabel jLabelId;
     private javax.swing.JLabel jLabelNumber;
+    private javax.swing.JLabel jLabelPassword;
+    private javax.swing.JLabel jLabelRole;
     private javax.swing.JLabel jLabelStatus;
     private javax.swing.JLabel jLabelTitle;
-    private javax.swing.JPasswordField jPassword;
+    private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTableSheds;
+    private javax.swing.JTable jTableUsers;
+    private javax.swing.JTextField jTextFieldDocument;
     private javax.swing.JTextField jTextFieldEmail;
-    private javax.swing.JTextField jTextFieldName;
-    private javax.swing.JTextField jTextFieldNumber;
-    private javax.swing.JTextField jTextId;
+    private javax.swing.JTextField jTextFieldFullname;
+    private javax.swing.JTextField jTextFieldId;
     // End of variables declaration//GEN-END:variables
 }

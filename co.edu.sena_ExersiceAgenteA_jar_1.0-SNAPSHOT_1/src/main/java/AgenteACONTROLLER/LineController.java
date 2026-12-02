@@ -4,6 +4,7 @@
  */
 package AgenteACONTROLLER;
 
+
 import AgentAMODEL.Line;
 import Data.DataStore;
 import co.edu.sena.exerciseagentea.db.DBLine;
@@ -86,13 +87,12 @@ public class LineController implements ILineController {
             throw new Exception("El id es obligatorio");
         }
         
-        return (Line) dbLine.find(id);
+        return dbLine.find(id);
     }
 
     @Override
-     public List<Line> findAll() throws Exception {
+    public List<Line> findAll() throws Exception {
         return dbLine.findAll();
-                
     }
     
 }

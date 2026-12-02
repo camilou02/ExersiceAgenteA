@@ -4,6 +4,8 @@
  */
 package co.edu.sena.exerciseagentea.db;
 
+
+import AgentAMODEL.FatteningLot;
 import AgentAMODEL.Line;
 import Utils.MessageUtils;
 import java.sql.PreparedStatement;
@@ -11,9 +13,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 /**
  * Fecha: 25/11/2026
- * @author camilo
+ * @author afescobar
  * Objetivo: clase para conexion a tabla line
  */
 public class DBLine extends DBConnection{
@@ -128,8 +131,6 @@ public class DBLine extends DBConnection{
         
         return line;
     }
-
-    
     
     
     
