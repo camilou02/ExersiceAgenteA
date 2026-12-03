@@ -17,17 +17,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fecha: 02/12/2026
- * @author camilo
- * Objetivo: Clase para conexion a tabla fattening_lot
+ * Fecha: 03/12/2026
+ *
+ * @author camilo Objetivo: Clase para conexion a tabla fattening_lot
  */
 public class DBFatteningLot extends DBConnection {
 
     public List<FatteningLot> findAll() {
         List<FatteningLot> result = new ArrayList<>();
+
         try {
             connect();
-            String query = "select * from fatting_lot";
+
+            String query = "select * from fattening_lot";
             statement = connection.createStatement();
             ResultSet resultSet = statement.executeQuery(query);
 
@@ -38,7 +40,7 @@ public class DBFatteningLot extends DBConnection {
             resultSet.close();
 
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar los Lotes de engorde " + e.getMessage());
+            throw new RuntimeException("Error al consultar los Lotes de engorde: " + e.getMessage(), e);
         } finally {
             disconnect();
         }
@@ -47,76 +49,79 @@ public class DBFatteningLot extends DBConnection {
     }
 
     public FatteningLot find(int id) {
-        FatteningLot fattingLot = null;
+        FatteningLot fatteningLot = null;
+
         try {
             connect();
-            String query = "select * from fatting_lot where id = ?";
+
+            String query = "select * from fattening_lot where id = ?";
             PreparedStatement ps = connection.prepareStatement(query);
             ps.setInt(1, id);
+
             ResultSet resultSet = ps.executeQuery();
 
             if (resultSet.next()) {
-                fattingLot = build(resultSet);
+                fatteningLot = build(resultSet);
             }
 
             resultSet.close();
             ps.close();
 
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al consultar el Lote de engorde " + e.getMessage());
+            throw new RuntimeException("Error al consultar el Lote de engorde: " + e.getMessage(), e);
         } finally {
             disconnect();
         }
 
-        return fattingLot;
+        return fatteningLot;
     }
 
-    public void insert(FatteningLot fattingLot) {
+    public void insert(FatteningLot fatteningLot) {
         try {
             connect();
-            String query = "insert into fatting_lot "
+            String query = "insert into fattening_lot "
                     + "(lot_code, birthdate, density, initial_number, final_number, initial_weight, line_id, shed_id) "
                     + "values (?, ?, ?, ?, ?, ?, ?, ?)";
             PreparedStatement ps = connection.prepareStatement(query);
-            ps.setString(1, fattingLot.getLot_code());
-            ps.setDate(2, new java.sql.Date(fattingLot.getBirthday().getTime()));
-            ps.setInt(3, fattingLot.getDensity());
-            ps.setInt(4, fattingLot.getInitial_number());
-            ps.setInt(5, fattingLot.getFinal_number());
-            ps.setDouble(6, fattingLot.getInitial_weight());
-            ps.setInt(7, fattingLot.getLine().getId());
-            ps.setInt(8, fattingLot.getShed().getId());
+            ps.setString(1, fatteningLot.getLotCode());
+            ps.setDate(2, java.sql.Date.valueOf(fatteningLot.getBirthdate().trim()));
+            ps.setInt(3, fatteningLot.getDensity());
+            ps.setInt(4, fatteningLot.getInitialNumber());
+            ps.setInt(5, fatteningLot.getFinalNumber());
+            ps.setBigDecimal(6, fatteningLot.getInitialWeight());
+            ps.setInt(7, fatteningLot.getLine().getId());
+            ps.setInt(8, fatteningLot.getShed().getId());
             ps.executeUpdate();
             ps.close();
 
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al insertar el Lote de engorde " + e.getMessage());
+            throw new RuntimeException("Error al insertar el Lote de engorde: " + e.getMessage(), e);
         } finally {
             disconnect();
         }
     }
 
-    public void update(FatteningLot fattingLot) {
+    public void update(FatteningLot fatteningLot) {
         try {
             connect();
-            String query = "update fatting_lot set lot_code = ?, birthdate = ?, density = ?, "
+            String query = "update fattening_lot set lot_code = ?, birthdate = ?, density = ?, "
                     + "initial_number = ?, final_number = ?, initial_weight = ?, "
                     + "line_id = ?, shed_id = ? where id = ?";
             PreparedStatement ps = connection.prepareStatement(query);
-            ps.setString(1, fattingLot.getLot_code());
-            ps.setDate(2, new java.sql.Date(fattingLot.getBirthday().getTime()));
-            ps.setInt(3, fattingLot.getDensity());
-            ps.setInt(4, fattingLot.getInitial_number());
-            ps.setInt(5, fattingLot.getFinal_number());
-            ps.setDouble(6, fattingLot.getInitial_weight());
-            ps.setInt(7, fattingLot.getLine().getId());
-            ps.setInt(8, fattingLot.getShed().getId());
-            ps.setInt(9, fattingLot.getId());
+            ps.setString(1, fatteningLot.getLotCode());
+            ps.setDate(2, java.sql.Date.valueOf(fatteningLot.getBirthdate().trim()));
+            ps.setInt(3, fatteningLot.getDensity());
+            ps.setInt(4, fatteningLot.getInitialNumber());
+            ps.setInt(5, fatteningLot.getFinalNumber());
+            ps.setBigDecimal(6, fatteningLot.getInitialWeight());
+            ps.setInt(7, fatteningLot.getLine().getId());
+            ps.setInt(8, fatteningLot.getShed().getId());
+            ps.setInt(9, fatteningLot.getId());
             ps.executeUpdate();
             ps.close();
 
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al actualizar el Lote de engorde " + e.getMessage());
+            throw new RuntimeException("Error al actualizar el Lote de engorde: " + e.getMessage(), e);
         } finally {
             disconnect();
         }
@@ -125,25 +130,24 @@ public class DBFatteningLot extends DBConnection {
     public void delete(int id) {
         try {
             connect();
-            String query = "delete from fatting_lot where id = ?";
+            String query = "delete from fattening_lot where id = ?";
             PreparedStatement ps = connection.prepareStatement(query);
             ps.setInt(1, id);
             ps.executeUpdate();
             ps.close();
 
         } catch (SQLException e) {
-            MessageUtils.getInstance().showError("Error al eliminar el Lote de engorde " + e.getMessage());
+            throw new RuntimeException("Error al eliminar el Lote de engorde: " + e.getMessage(), e);
         } finally {
             disconnect();
         }
     }
 
     /**
-     * Convierte una fila del ResultSet en un objeto FattingLot
+     * Convierte una fila del ResultSet en un objeto FatteningLot
      */
     private FatteningLot build(ResultSet rs) throws SQLException {
-        // Line y Shed solo con su id (no se abre otra conexión aquí
-        // porque la conexión es compartida y se cerraría a mitad del ciclo)
+        // Line y Shed solo con su id
         Line line = new Line();
         line.setId(rs.getInt("line_id"));
 
@@ -152,12 +156,12 @@ public class DBFatteningLot extends DBConnection {
 
         FatteningLot lot = new FatteningLot();
         lot.setId(rs.getInt("id"));
-        lot.setLot_code(rs.getString("lot_code"));
-        lot.setBirthday(rs.getDate("birthdate"));
+        lot.setLotCode(rs.getString("lot_code"));
+        lot.setBirthdate(rs.getString("birthdate"));
         lot.setDensity(rs.getInt("density"));
-        lot.setInitial_number(rs.getInt("initial_number"));
-        lot.setFinal_number(rs.getInt("final_number"));
-        lot.setInitial_weight(rs.getDouble("initial_weight"));
+        lot.setInitialNumber(rs.getInt("initial_number"));
+        lot.setFinalNumber(rs.getInt("final_number"));
+        lot.setInitialWeight(rs.getBigDecimal("initial_weight"));
         lot.setLine(line);
         lot.setShed(shed);
         return lot;

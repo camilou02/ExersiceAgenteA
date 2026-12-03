@@ -1,36 +1,39 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package AgentAMODEL;
 
-import java.util.Date;
+import java.math.BigDecimal;
+
 
 /**
- * objetivo: se crea el modelo de lote de engorde
+ * Fecha: 02/12/2026
  * @author camilo
- * fecha: 2/12/2026
+ * Objetivo: modelo lote de engorde
  */
 public class FatteningLot {
-
     private int id;
-    private String lot_code;
-    private Date birthday;
+    private String lotCode;
+    private String birthdate;
     private int density;
-    private int initial_number;
-    private int final_number;
-    private Double initial_weight;
+    private int initialNumber;
+    private int finalNumber;
+    private BigDecimal initialWeight;
     private Line line;
     private Shed shed;
 
     public FatteningLot() {
     }
 
-    public FatteningLot(int id, String lot_code, Date birthday, int density, int initial_number,
-            int final_number, Double initial_weight, Line line, Shed shed) {
+    public FatteningLot(int id, String lotCode, String birthdate, int density, int initialNumber, int finalNumber, BigDecimal initialWeight, Line line, Shed shed) {
         this.id = id;
-        this.lot_code = lot_code;
-        this.birthday = birthday;
+        this.lotCode = lotCode;
+        this.birthdate = birthdate;
         this.density = density;
-        this.initial_number = initial_number;
-        this.final_number = final_number;
-        this.initial_weight = initial_weight;
+        this.initialNumber = initialNumber;
+        this.finalNumber = finalNumber;
+        this.initialWeight = initialWeight;
         this.line = line;
         this.shed = shed;
     }
@@ -43,20 +46,20 @@ public class FatteningLot {
         this.id = id;
     }
 
-    public String getLot_code() {
-        return lot_code;
+    public String getLotCode() {
+        return lotCode;
     }
 
-    public void setLot_code(String lot_code) {
-        this.lot_code = lot_code;
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
     }
 
-    public Date getBirthday() {
-        return birthday;
+    public String getBirthdate() {
+        return birthdate;
     }
 
-    public void setBirthday(Date birthday) {
-        this.birthday = birthday;
+    public void setBirthdate(String birthdate) {
+        this.birthdate = birthdate;
     }
 
     public int getDensity() {
@@ -67,28 +70,28 @@ public class FatteningLot {
         this.density = density;
     }
 
-    public int getInitial_number() {
-        return initial_number;
+    public int getInitialNumber() {
+        return initialNumber;
     }
 
-    public void setInitial_number(int initial_number) {
-        this.initial_number = initial_number;
+    public void setInitialNumber(int initialNumber) {
+        this.initialNumber = initialNumber;
     }
 
-    public int getFinal_number() {
-        return final_number;
+    public int getFinalNumber() {
+        return finalNumber;
     }
 
-    public void setFinal_number(int final_number) {
-        this.final_number = final_number;
+    public void setFinalNumber(int finalNumber) {
+        this.finalNumber = finalNumber;
     }
 
-    public Double getInitial_weight() {
-        return initial_weight;
+    public BigDecimal getInitialWeight() {
+        return initialWeight;
     }
 
-    public void setInitial_weight(Double initial_weight) {
-        this.initial_weight = initial_weight;
+    public void setInitialWeight(BigDecimal initialWeight) {
+        this.initialWeight = initialWeight;
     }
 
     public Line getLine() {
@@ -109,8 +112,8 @@ public class FatteningLot {
 
     @Override
     public String toString() {
-        return "FattingLot{" + "id=" + id + ", lot_code=" + lot_code + ", birthday=" + birthday + ", density=" + density + ", initial_number=" + initial_number + ", final_number=" + final_number + ", initial_weight=" + initial_weight + ", line=" + line + ", shed=" + shed + '}';
+        return "FatteningLot{" + "id=" + id + ", lotCode=" + lotCode + ", birthdate=" + birthdate + ", density=" + density + ", initialNumber=" + initialNumber + ", finalNumber=" + finalNumber + ", initialWeight=" + initialWeight + ", line=" + line + ", shed=" + shed + '}';
     }
     
-    
+      
 }
