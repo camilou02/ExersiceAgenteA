@@ -5,7 +5,7 @@
 package co.edu.sena.exerciseagentea.db;
 
 
-import AgentAMODEL.FatteningLot;
+
 import AgentAMODEL.Line;
 import Utils.MessageUtils;
 import java.sql.PreparedStatement;

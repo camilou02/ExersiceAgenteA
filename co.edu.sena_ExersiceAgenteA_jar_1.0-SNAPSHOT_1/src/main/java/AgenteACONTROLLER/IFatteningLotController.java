@@ -1,22 +1,22 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
+ */
 package AgenteACONTROLLER;
+
 
 import AgentAMODEL.FatteningLot;
 import java.util.List;
 
 /**
  * Fecha: 03/12/2026
- *
- * @author camilo Objetivo: interfaz controlador lote de engorde
+ * @author afescobarv
+ * Objetivo: interface controlador lote de engorde
  */
 public interface IFatteningLotController {
-
     public void insert(FatteningLot fatteningLot) throws Exception;
-
     public void update(FatteningLot fatteningLot) throws Exception;
-
-    public void delete(int number) throws Exception;
-
-    public FatteningLot find(int number) throws Exception;
-
+    public void delete(int id) throws Exception;
+    public FatteningLot find(int id) throws Exception;
     public List<FatteningLot> findAll() throws Exception;
 }

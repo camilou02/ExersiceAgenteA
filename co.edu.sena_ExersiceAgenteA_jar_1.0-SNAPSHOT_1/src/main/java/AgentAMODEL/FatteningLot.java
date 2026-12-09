@@ -4,12 +4,10 @@
  */
 package AgentAMODEL;
 
-import java.math.BigDecimal;
-
 
 /**
  * Fecha: 02/12/2026
- * @author camilo
+ * @author afescobarv
  * Objetivo: modelo lote de engorde
  */
 public class FatteningLot {
@@ -19,14 +17,14 @@ public class FatteningLot {
     private int density;
     private int initialNumber;
     private int finalNumber;
-    private BigDecimal initialWeight;
+    private double initialWeight;
     private Line line;
     private Shed shed;
-
+    
     public FatteningLot() {
     }
 
-    public FatteningLot(int id, String lotCode, String birthdate, int density, int initialNumber, int finalNumber, BigDecimal initialWeight, Line line, Shed shed) {
+    public FatteningLot(int id, String lotCode, String birthdate, int density, int initialNumber, int finalNumber, double initialWeight, Line line, Shed shed) {
         this.id = id;
         this.lotCode = lotCode;
         this.birthdate = birthdate;
@@ -86,11 +84,11 @@ public class FatteningLot {
         this.finalNumber = finalNumber;
     }
 
-    public BigDecimal getInitialWeight() {
+    public double getInitialWeight() {
         return initialWeight;
     }
 
-    public void setInitialWeight(BigDecimal initialWeight) {
+    public void setInitialWeight(double initialWeight) {
         this.initialWeight = initialWeight;
     }
 
@@ -112,8 +110,6 @@ public class FatteningLot {
 
     @Override
     public String toString() {
-        return "FatteningLot{" + "id=" + id + ", lotCode=" + lotCode + ", birthdate=" + birthdate + ", density=" + density + ", initialNumber=" + initialNumber + ", finalNumber=" + finalNumber + ", initialWeight=" + initialWeight + ", line=" + line + ", shed=" + shed + '}';
-    }
-    
-      
+        return String.valueOf(lotCode);
+    }    
 }
