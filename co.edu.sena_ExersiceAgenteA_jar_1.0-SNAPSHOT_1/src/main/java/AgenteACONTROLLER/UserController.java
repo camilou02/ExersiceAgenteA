@@ -4,19 +4,19 @@
  */
 package AgenteACONTROLLER;
 
-import AgentAMODEL.User;
-import co.edu.sena.exerciseagentea.db.DBUser;
 
+import AgentAMODEL.User;
+import co.edu.sena.exersiceagentea.persistence.UserFacade;
 import java.util.List;
 
 
 /**
- * Fecha: 26 / 11 / 2026
+ * Fecha: 26/11/2026
  * @author camilo
- * Objetivo: controlador user
+ * Objetivo: controlador usuario
  */
 public class UserController implements IUserController {
-    private DBUser dbUser = new DBUser();
+    private UserFacade userFacade = new UserFacade();    
 
     @Override
     public void insert(User user) throws Exception {
@@ -30,7 +30,7 @@ public class UserController implements IUserController {
             throw new Exception("El documento es obligatorio");
         }
         
-        if("".equals(user.getFullame()))
+        if("".equals(user.getFullname()))
         {
             throw new Exception("El nombre es obligatorio");
         }
@@ -42,15 +42,15 @@ public class UserController implements IUserController {
         
         if("".equals(user.getPassword()))
         {
-            throw new Exception("La estado es obligatorio");
+            throw new Exception("El estado es obligatorio");
         }
         
-        if(user.getRole() == null)
+        if(user.getRoleId() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
         
-        dbUser.insert(user);
+        userFacade.create(user);
     }
 
     @Override
@@ -65,7 +65,7 @@ public class UserController implements IUserController {
             throw new Exception("El documento es obligatorio");
         }
         
-        if("".equals(user.getFullame()))
+        if("".equals(user.getFullname()))
         {
             throw new Exception("El nombre es obligatorio");
         }
@@ -77,22 +77,22 @@ public class UserController implements IUserController {
         
         if("".equals(user.getPassword()))
         {
-            throw new Exception("La estado es obligatorio");
+            throw new Exception("El estado es obligatorio");
         }
         
-        if(user.getRole() == null)
+        if(user.getRoleId() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
         
-        //verificar existencia de la linea a actualizar
+        //verificar existencia antes de actualizar
         User userExist = find(user.getId());
         if(userExist == null)
         {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbUser.update(user);
+        userFacade.edit(user);
     }
 
     @Override
@@ -106,10 +106,10 @@ public class UserController implements IUserController {
         User userExist = find(id);
         if(userExist == null)
         {
-            throw new Exception("No existe el registro a eliminar");
+            throw new Exception("No existe el registro a actualizar");
         }
         
-        dbUser.delete(id);
+        userFacade.remove(userExist);
     }
 
     @Override
@@ -119,12 +119,12 @@ public class UserController implements IUserController {
             throw new Exception("El id es obligatorio");
         }
         
-        return dbUser.find(id);
+        return userFacade.find(id);
     }
 
     @Override
     public List<User> findAll() throws Exception {
-        return dbUser.findAll();
+        return userFacade.findAll();
     }
     
 }

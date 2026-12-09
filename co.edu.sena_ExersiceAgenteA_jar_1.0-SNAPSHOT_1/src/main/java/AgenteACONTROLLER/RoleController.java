@@ -5,7 +5,8 @@
 package AgenteACONTROLLER;
 
 import AgentAMODEL.Role;
-import co.edu.sena.exerciseagentea.db.DBRole;
+
+import co.edu.sena.exersiceagentea.persistence.RolFacade;
 import java.util.List;
 
 /**
@@ -15,7 +16,7 @@ import java.util.List;
  */
 public class RoleController implements IRoleController{
 
-    private DBRole dbRole = new DBRole();
+    private RolFacade rolefacade = new RolFacade();
     
     @Override
     public Role find(int id) throws Exception {
@@ -24,11 +25,11 @@ public class RoleController implements IRoleController{
             throw new Exception("El id es obligatorio");
         }
         
-        return dbRole.find(id);
+        return rolefacade.find(id);
     }
 
     @Override
     public List<Role> findAll() throws Exception {
-        return dbRole.findAll();
+        return rolefacade.findAll();
     }    
 }

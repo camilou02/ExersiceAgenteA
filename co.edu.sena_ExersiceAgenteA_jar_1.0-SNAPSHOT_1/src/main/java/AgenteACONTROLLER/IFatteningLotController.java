@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * Fecha: 03/12/2026
- * @author afescobarv
+ * @author camilo
  * Objetivo: interface controlador lote de engorde
  */
 public interface IFatteningLotController {

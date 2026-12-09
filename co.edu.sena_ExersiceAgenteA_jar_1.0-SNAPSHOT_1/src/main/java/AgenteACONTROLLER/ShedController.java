@@ -3,19 +3,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package AgenteACONTROLLER;
-import AgentAMODEL.Shed;
-import co.edu.sena.exerciseagentea.db.DBShed;
 
+
+
+import AgentAMODEL.Shed;
+import co.edu.sena.exersiceagentea.persistence.ShedFacade;
 import java.util.List;
 
 /**
- * Fecha: 28 / 10 / 2026
+ * Fecha: 28/10/2026
  * @author camilo
  * Objetivo: controlador galpón
  */
 public class ShedController implements IShedController{
 
-    private DBShed dbShed = new DBShed();
+    private ShedFacade shedFacade = new ShedFacade();
     
     @Override
     public void insert(Shed shed) throws Exception {
@@ -34,7 +36,7 @@ public class ShedController implements IShedController{
             throw new Exception("El estado es obligatorio");
         }
         
-        dbShed.insert(shed);
+        shedFacade.create(shed);
     }
 
     @Override
@@ -66,7 +68,7 @@ public class ShedController implements IShedController{
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbShed.update(shed);
+        shedFacade.edit(shed);
     }
 
     @Override
@@ -83,7 +85,7 @@ public class ShedController implements IShedController{
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbShed.delete(id);
+        shedFacade.remove(shedExist);
     }
 
     @Override
@@ -91,13 +93,14 @@ public class ShedController implements IShedController{
         if(id == 0)
         {
             throw new Exception("El número es obligatorio");
-        }
+        } 
         
-        return dbShed.find(id);
+        return shedFacade.find(id);
     }
 
     @Override
     public List<Shed> findAll() throws Exception {
-        return dbShed.findAll();
+        return shedFacade.findAll();
     }
+    
 }

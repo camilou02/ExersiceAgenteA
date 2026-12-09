@@ -6,20 +6,16 @@ package AgenteACONTROLLER;
 
 
 import AgentAMODEL.Line;
-import Data.DataStore;
-import co.edu.sena.exerciseagentea.db.DBLine;
-
+import co.edu.sena.exersiceagentea.persistence.LineFacade;
 import java.util.List;
 
-
 /**
- * Fecha: 29/10/2026
+ * Fecha: 29 / 10 / 2026
  * @author camilo
  * Objetivo: controlador linea
  */
 public class LineController implements ILineController {
-    private DBLine dbLine = new DBLine();
-    private List<Line> lineList = DataStore.getLineList();
+    private LineFacade lineFacade = new LineFacade();
 
     @Override
     public void insert(Line line) throws Exception {
@@ -33,7 +29,7 @@ public class LineController implements ILineController {
             throw new Exception("El nombre es obligatorio");
         }
         
-        dbLine.insert(line);
+        lineFacade.create(line);
     }
 
     @Override
@@ -60,7 +56,7 @@ public class LineController implements ILineController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbLine.update(line);
+        lineFacade.edit(line);
     }
 
     @Override
@@ -77,7 +73,7 @@ public class LineController implements ILineController {
             throw new Exception("No existe el registro a eliminar");
         }
         
-        dbLine.delete(id);
+        lineFacade.remove(lineExist);
     }
 
     @Override
@@ -87,12 +83,12 @@ public class LineController implements ILineController {
             throw new Exception("El id es obligatorio");
         }
         
-        return dbLine.find(id);
+        return lineFacade.find(id);
     }
 
     @Override
     public List<Line> findAll() throws Exception {
-        return dbLine.findAll();
+        return lineFacade.findAll();
     }
     
 }
