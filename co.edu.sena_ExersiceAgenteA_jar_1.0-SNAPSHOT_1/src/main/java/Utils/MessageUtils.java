@@ -8,7 +8,7 @@ import javax.swing.JOptionPane;
 
 /**
  * Fecha: 28 / 10 / 2026
- * @author Juan José Lozano Holguín
+ * @author camilo
  * Objetivo: utileria para mensajes y galpon
  */
 public class MessageUtils {

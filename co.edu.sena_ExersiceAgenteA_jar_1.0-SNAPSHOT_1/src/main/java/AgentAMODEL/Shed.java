@@ -112,7 +112,7 @@ public class Shed implements Serializable {
 
     @Override
     public String toString() {
-        return "AgentAMODEL.Shed[ id=" + id + " ]";
+        return number + "-"+ status;
     }
     
 }

@@ -73,42 +73,45 @@ public class JFrameLine extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Líneas");
 
-        jLabelTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabelTitle.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jLabelTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelTitle.setText("Línea");
 
+        jLabelId.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jLabelId.setText("Id:");
 
         jTextFieldId.setEditable(false);
 
+        jLabelStatus.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jLabelStatus.setText("Nombre:");
 
         jButtonInsert.setBackground(new java.awt.Color(255, 153, 51));
-        jButtonInsert.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButtonInsert.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jButtonInsert.setForeground(new java.awt.Color(255, 255, 255));
         jButtonInsert.setText("Crear");
         jButtonInsert.addActionListener(this::jButtonInsertActionPerformed);
 
         jButtonUpdate.setBackground(new java.awt.Color(255, 153, 51));
-        jButtonUpdate.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButtonUpdate.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jButtonUpdate.setForeground(new java.awt.Color(255, 255, 255));
         jButtonUpdate.setText("Modificar");
         jButtonUpdate.setEnabled(false);
         jButtonUpdate.addActionListener(this::jButtonUpdateActionPerformed);
 
         jButtonDelete.setBackground(new java.awt.Color(255, 153, 51));
-        jButtonDelete.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButtonDelete.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jButtonDelete.setForeground(new java.awt.Color(255, 255, 255));
         jButtonDelete.setText("Eliminar");
         jButtonDelete.setEnabled(false);
         jButtonDelete.addActionListener(this::jButtonDeleteActionPerformed);
 
         jButtonClean.setBackground(new java.awt.Color(255, 153, 51));
-        jButtonClean.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButtonClean.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jButtonClean.setForeground(new java.awt.Color(255, 255, 255));
         jButtonClean.setText("Limpiar");
         jButtonClean.addActionListener(this::jButtonCleanActionPerformed);
 
+        jTableLines.setFont(new java.awt.Font("Showcard Gothic", 2, 12)); // NOI18N
         jTableLines.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -153,7 +156,7 @@ public class JFrameLine extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                        .addGap(0, 17, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -175,7 +178,7 @@ public class JFrameLine extends javax.swing.JFrame {
                     .addComponent(jButtonClean))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
         pack();

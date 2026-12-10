@@ -13,7 +13,7 @@ import java.util.List;
 
 /**
  * Fecha: 03 / 12 / 2026
- * @author Juan José Lozano Holguín
+ * @author camilo
  * Objetivo: controlador lote de engorde
  */
 public class FatteningLotController implements IFatteningLotController {

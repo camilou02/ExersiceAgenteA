@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * Fecha: 29/10/2026
- * @author afescobarv
+ * @author camilo
  * Objetivo: interface controlador linea
  */
 public interface ILineController {

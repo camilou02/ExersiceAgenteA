@@ -11,7 +11,7 @@ import java.util.Date;
 /**
  * objetivo: utileria para conversion de datos
  * fecha:12/09/2026
- * @author Aprendiz
+ * @author camilo
  */
 public class ConvertUtils {
     private static ConvertUtils instance = null;

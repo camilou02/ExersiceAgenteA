@@ -12,6 +12,10 @@
             <name>Juan camilo lopez</name>
             <email>camilitolopez2007@gmail..com</email>
         </developer>
+        <developer>
+            <name>Nicolas valencia leiton</name>
+            <email>valencialeitonnicolas516@gmail.com</email>
+        </developer>
     </developers>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -99,7 +99,7 @@ public class Line implements Serializable {
 
     @Override
     public String toString() {
-        return "AgentAMODEL.Line[ id=" + id + " ]";
+        return name;
     }
     
 }
